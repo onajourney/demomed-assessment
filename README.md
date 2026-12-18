@@ -1,5 +1,7 @@
 # DemoMed Healthcare API assessment
 
+[![CI](https://github.com/onajourney/demomed-assessment/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/onajourney/demomed-assessment/actions/workflows/ci.yml)
+
 A TypeScript CLI for the fictional DemoMed dataset. It fetches patients, scores three fields and writes the alert lists for review. Submission is a separate command because the assessment allows three attempts.
 
 ## Run locally
@@ -20,6 +22,12 @@ npm run check
 Each analysis clears the previous pending file before fetching. Submission validates the saved JSON and moves it to `output/attempted.json` before sending one POST. If a response is lost, **check the assessment's attempt history first**. A second submit command cannot replay that file. Run analysis again to prepare another attempt.
 
 `.env`, `node_modules/` and `output/` are ignored by Git. Only patient IDs go into the saved payload.
+
+## GitHub Actions
+
+CI runs `npm ci` and `npm run check` on pushes to `main` and pull requests targeting `main`. These tests use mocked HTTP responses and run without the assessment key.
+
+To check the real API, open [Live API check](https://github.com/onajourney/demomed-assessment/actions/workflows/live-api.yml) and choose **Run workflow** on `main`. Only the analysis step receives the `DEMOMED_API_KEY` repository secret. The workflow logs summary counts and leaves the generated ID lists on the temporary runner. Neither workflow submits an assessment.
 
 ## Decisions and assumptions
 
