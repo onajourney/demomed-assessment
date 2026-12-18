@@ -1,0 +1,22 @@
+{
+  "name": "demomed-assessment",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Score DemoMed patient records and prepare the three assessment alert lists.",
+  "type": "module",
+  "engines": {
+    "node": ">=24.2.0"
+  },
+  "scripts": {
+    "analyze": "node --env-file-if-exists=.env src/cli.ts analyze",
+    "submit": "node --env-file-if-exists=.env src/cli.ts submit",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12"
+  }
+}
